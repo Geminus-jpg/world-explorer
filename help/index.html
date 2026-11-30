@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 19.11.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 30.11.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -219,7 +219,7 @@ const PHASES=[
     items:[
       {k:"v0_entscheid",fertig:true,e:"🗳️",t:"Die 7 Entscheidungen bestätigen",effort:"15 min",a:0.1,neu:true,
        d:"Entschieden am 10.11.: (1) Prompt v2 vor dem Test. (2) Das Backend rechnet Kosten und Ersparnis. (3) 'Gespart' gegen den niedrigsten belastbaren Vergleich. (4) App-Preise für den Test als Hinweis in der Liste. (5) Für den Test höchstens 2 Märkte pro Woche, jetzt in Etappe 4. (6) Sonntags-Abruf kommt mit der Planungswoche. (7) Neutrale Messwerte statt 'Fake', dazu eine Hilfe-Seite in der App (Etappe 6)."},
-      {k:"v0_gruppe",e:"👥",t:"Testgruppe festlegen",effort:"30 min",a:0.2,neu:true,
+      {k:"v0_gruppe",fertig:true,e:"👥",t:"Testgruppe festlegen",effort:"30 min",a:0.2,neu:true,
        d:"3–5 Personen: Wohnort (PLZ), Märkte, Diäten und Allergien, iPhone oder Android. Davon hängen die Testprofile, der Geräte-Check und ALDI in 75245 ab."},
       {k:"v0_iphone",fertig:true,e:"📱",t:"iPhone im WLAN testen",effort:"1 h",a:0.3,neu:true,
        d:"Getestet am 09.11. im WLAN: Skalierung und Anzeige gut. Icon fehlte und der Name war abgeschnitten, beides ist behoben (doppelter Basispfad im Testserver, fehlender App-Titel). Die App vom Home-Bildschirm hat eigene Daten, deshalb muss man sich dort neu anmelden."},
@@ -261,14 +261,14 @@ const PHASES=[
     timeline:"Produktstamm und Grundzutaten",
     desc:"Erst wenn die App weiß, was ein Produkt ist, kann sie nach Diät filtern und Preise je Zutatentyp vergleichen.",
     items:[
-      {k:"v2_stamm",e:"🏷️",t:"Produktstamm mit Klassifizierung",effort:"1–2 Abende",a:1.5,ref:"D5",neu:true,
-       d:"Neue Tabelle produktstamm. Haiku ordnet jeden neuen Produktnamen einmal ein: Typ, Gruppe, Bio, Tiefkühl, frisch, vegetarisch, vegan, Schwein, Gluten, Laktose, Nüsse, Stückgewicht. Geschätzt unter 5 Cent pro Abruf."},
-      {k:"v2_stichprobe",e:"🔎",t:"Stichprobe: 100 Einträge von Hand prüfen",effort:"½ Abend",a:0.5,neu:true,
-       d:"Vor allem die Diät- und Allergie-Flags. Erst danach darf der Pool damit filtern."},
-      {k:"v2_grundzutaten",e:"🧂",t:"Grundzutaten aus echten Preisen",effort:"1 Abend",a:1,ref:"D8",neu:true,
-       d:"Die 41 Preise in normalpreise sind vom 04.07.2026. Monatlich aus Angebotspreisen ableiten. Bis dahin heißen sie im Prompt 'Richtpreise' statt 'aktuelle Marktpreise'. Backpulver und Vanillezucker fliegen raus."},
-      {k:"v2_ausreisser",e:"📏",t:"Preis-Ausreißer melden",effort:"15 min",a:0.1,neu:true,
-       d:"€/kg über dem Dreifachen des Typ-Medians landet im Datenwächter."},
+      {k:"v2_stamm",fertig:true,e:"🏷️",t:"Produktstamm mit Klassifizierung",effort:"1–2 Abende",a:1.5,ref:"D5",neu:true,
+       d:"Läuft seit 22.11.: Tabelle produktstamm, Schlüssel ist Händler plus Basisname, passt damit auch auf die Preishistorie. produktstamm.py ordnet nach jedem Abruf neue Produkte mit Haiku 5.5 ein: Typ (Fleisch nach Teilstück, Käse nach Art), Gruppe, Rolle (Zutat, Fertiggericht, Süßes, Getränk, Alkohol, Non-Food), Bio, Tiefkühl, frisch, Stückgewicht und sechs Diät-Flags mit ja, nein oder unklar. Rund 3.900 Produkte sind eingeordnet. Kosten: montags rund 30 Cent, insgesamt etwa 1 bis 1,50 € im Monat."},
+      {k:"v2_stichprobe",fertig:true,e:"🔎",t:"Stichprobe: 100 Einträge von Hand prüfen",effort:"½ Abend",a:0.5,neu:true,
+       d:"Erledigt am 30.11.: 100 Einträge geprüft, 26 Werte geändert. Alle 100 sind als geprüft gespeichert, das Skript überschreibt sie nie. 5 Werte, denen ein Filter vertrauen würde, waren falsch, alle bei Namen mit mehreren Sorten ('versch. Sorten', 'oder Salame') oder ALDI-Namen ohne Beschreibung. Entscheidung: Die Flags gelten als grob richtig, kein neuer Prompt. Unklares wird im Rezept markiert (siehe Diät-Filter), dazu kommt der Haftungshinweis im Profil."},
+      {k:"v2_grundzutaten",fertig:true,e:"🧂",t:"Grundzutaten aus echten Preisen",effort:"1 Abend",a:1,ref:"D8",neu:true,
+       d:"Läuft seit 30.11.: grundpreise_aktualisieren() leitet am 1. jedes Monats Richtpreise aus den Angeboten der letzten 90 Tage ab, mit dem unteren Viertel der Produktpreise und mindestens 4 Produkten. 24 von 39 Grundzutaten kommen jetzt aus Angeboten, zum Beispiel Butter für 1,24 statt 1,79 € und Milch für 0,88 statt 1,09 €. Die übrigen 15 behalten den Juli-Preis. Backpulver und Vanillezucker sind abgeschaltet. Im Prompt heißen die Preise jetzt 'Richtpreise'."},
+      {k:"v2_ausreisser",fertig:true,e:"📏",t:"Preis-Ausreißer melden",effort:"15 min",a:0.1,neu:true,
+       d:"Läuft seit 30.11.: Der Datenwächter meldet Angebote unter einem Drittel oder über dem Fünffachen des Typ-Medians. Geplant war das Dreifache, aber teuer heißt fast immer Premiumware. Es gibt nur Bericht und Anzahl je Kette, keinen Alarm. Der Produktstamm läuft dafür jetzt vor dem Wächter. Erster Test: 35 Treffer, ganz oben echte Datenfehler wie Tee '500 g' statt 50 g und Pizza '0,39 Stück'."},
     ]
   },
   {
@@ -300,7 +300,7 @@ const PHASES=[
     desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei.",
     items:[
       {k:"v4_diaet",e:"🥗",t:"Diät- und Allergie-Filter im Pool",effort:"½ Abend",a:0.5,neu:true,
-       d:"Auf Basis der Flags aus dem Produktstamm. Ein vegetarisches Profil verschenkt heute 16 von 50 Plätzen an Fleisch und Fisch. Die Quoten werden danach neu verteilt."},
+       d:"Auf Basis der Flags aus dem Produktstamm. Ein vegetarisches Profil verschenkt heute 16 von 50 Plätzen an Fleisch und Fisch. Die Quoten werden danach neu verteilt. Entscheidung vom 30.11.: Raus fliegt nur, was sicher nicht passt, zum Beispiel Laktose 'ja' bei einem laktosefreien Profil. 'Unklar' bleibt im Pool und bekommt an der Zutat im Rezept und auf der Einkaufsliste einen Hinweis, etwa '⚠️ Nicht sicher laktosefrei, Zutatenliste prüfen'."},
       {k:"v4_pool",e:"🧺",t:"Pool-Regeln schärfen",effort:"½ Abend",a:0.5,neu:true,
        d:"Unklare Angebote raus. Deckel für teure Einzelstücke, Vorschlag 6 € je Portion (der T-Bone kam auf 10,66 €). Ein-Tages-Angebote nicht für geteilte Packungen. Ein zu kleiner Pool führt zu einer klaren Meldung statt zu schwachen Rezepten."},
       {k:"n_marktgrenze",e:"🛒",t:"Höchstens 2 Märkte pro Woche",effort:"1 Abend",a:1,ref:"R7",neu:true,
@@ -308,7 +308,7 @@ const PHASES=[
       {k:"v4_woche",e:"📅",t:"Planungswoche und Jahreswechsel",effort:"½ Abend",a:0.5,neu:true,
        d:"Ab Samstag zählt die nächste Woche, sonntags kommen Angebote ab Montag in den Pool. Woche und Jahr beide aus isocalendar(), sonst gibt es vom 01. bis 03.01.2027 einen leeren Cache. Voraussetzung für den Sonntags-Cron."},
       {k:"v1_sonntagcron",e:"⏰",t:"Sonntags-Abruf als Cron",effort:"15 min",a:0.1,ref:"D3",neu:true,
-       d:"Lohnt sich: Der Handlauf am 08.11. holte 1.300 Angebote ab Montag, für 7 von 8 Ketten fast die ganze Woche. EDEKA kam erst mit 47 von sonst rund 265. Der Lauf löscht aber alles, was noch bis Sonntag gilt. Deshalb erst zusammen mit der Planungswoche einschalten, gestartet über den pünktlichen Abruf aus Etappe 1. Drei Läufe pro Woche brauchen rund 650 Actions-Minuten im Monat, GitHub Free enthält 2.000."},
+       d:"Lohnt sich: Der Handlauf am 08.11. holte 1.300 Angebote ab Montag, für 7 von 8 Ketten fast die ganze Woche. EDEKA kam erst mit 47 von sonst rund 265. Der Lauf löscht aber alles, was noch bis Sonntag gilt. Deshalb erst zusammen mit der Planungswoche einschalten, gestartet über den pünktlichen Abruf aus Etappe 1. Seit 30.11. startet der Montagsabruf erst um 10:00, weil EDEKA um 06:00 zweimal unvollständig war (46 und 122 statt rund 250). Drei Läufe pro Woche brauchen rund 650 Actions-Minuten im Monat, GitHub Free enthält 2.000."},
       {k:"v4_backend",e:"🧮",t:"Backend rechnet Kosten und Ersparnis",effort:"1 Abend",a:1,ref:"R1",neu:true,
        d:"Das Modell liefert Menge und Einheit, das Backend rechnet estimatedCost und savedAmount exakt, mit dem ehrlichen Vergleichspreis aus Etappe 3. Spart vermutlich Denk-Tokens und damit Wartezeit."},
       {k:"v4_prompt",e:"📝",t:"Prompt v2 einbauen",effort:"½ Abend",a:0.5,neu:true,
@@ -347,7 +347,7 @@ const PHASES=[
       {k:"v5_meldungen",e:"💬",t:"Klare Meldung bei wenig Angeboten",effort:"15 min",a:0.1,neu:true,
        d:"Zum Beispiel 'Neue Angebote ab Montag' statt 'Keine Angebote gefunden'."},
       {k:"v5_profil",e:"⚠️",t:"Hinweise im Profil",effort:"15 min",a:0.1,neu:true,
-       d:"Bei Allergien: 'Zutatenliste im Laden prüfen'. Bei Halal: 'Die Schlachtung können wir nicht prüfen'."},
+       d:"Bei Allergien: 'Zutatenliste im Laden prüfen'. Bei Halal: 'Die Schlachtung können wir nicht prüfen'. Beim Auswählen von Diäten und Allergien steht ein Haftungshinweis: Die Angaben kommen automatisch aus Prospekttexten und können fehlen oder falsch sein. Für Allergien und Unverträglichkeiten gibt es keine Haftung, beim Einkauf die Zutatenliste auf der Packung prüfen."},
       {k:"v5_vorschlaege",e:"⌨️",t:"Vorschläge beim Eintippen",effort:"½ Abend",a:0.5,neu:true,
        d:"Bei 'Nicht essen' schlägt die App bekannte Zutaten vor und fragt bei Tippfehlern nach: 'Meintest du Lachs?'"},
       {k:"v5_sync",e:"🔄",t:"Profil beim Start vom Server laden",effort:"½ Abend",a:0.5,neu:true,
