@@ -274,7 +274,7 @@ const PHASES=[
   {
     id:"v3",tab:"vor",label:"🎯 Etappe 3",sub:"Preise bewerten",color:C.yellow,
     timeline:"Typ-Referenz und Deal-Score",
-    desc:"Am 06.11. fehlte für 86 % der Angebote ein Vergleich, und die Top-Angebote beruhten fast nur auf ungeprüften Streichpreisen. Seit 08.12. haben 91 % der Zutaten einen Vergleichspreis ihres Typs. Entschieden am 04.12.: Gezählt wird das Preisniveau (billig für diese Zutat), nicht der Rabatt. Die App zeigt die Kosten pro Portion als Hauptzahl, die Ersparnis nur daneben.",
+    desc:"Am 06.11. fehlte für 86 % der Angebote ein Vergleich, und die Top-Angebote beruhten fast nur auf ungeprüften Streichpreisen. Seit 08.12. haben 91 % der Zutaten einen Vergleichspreis ihres Typs. Etappe abgeschlossen am 09.12. Entschieden am 04.12.: Gezählt wird das Preisniveau (billig für diese Zutat), nicht der Rabatt. Die App zeigt die Kosten pro Portion als Hauptzahl, die Ersparnis nur daneben.",
     items:[
       {k:"v3_typref",fertig:true,e:"📐",t:"Typ-Referenzpreis je Zutatentyp",effort:"1 Abend",a:1,ref:"A3",neu:true,
        d:"Läuft seit 07.12.: Tabelle typ_referenz, stündlich neu. Vergleichspreis je Typ und Form (neues Feld im Produktstamm: frisch, tk, konserve, trocken, fertig), damit Express-Reis nicht mit losem Reis und Dosenfisch nicht mit frischem verglichen wird. Erst Median je Produkt, dann über die Produkte, ab 5 Produkten. Frisches Obst und Gemüse 91 Tage, sonst 180. Bio getrennt gerechnet, verglichen wird aber mit konventioneller Ware. Stand 08.12.: 82 % der Zutaten mit Vergleich nach Typ und Form, 9 % nur nach Typ, 9 % ohne. Geprüft mit einer Goldliste aus 44 von Hand bewerteten Angeboten: rund 75 % Übereinstimmung, der Rest ist vor allem Geschmack."},
@@ -284,12 +284,12 @@ const PHASES=[
        d:"Läuft seit 09.12. (View angebote_bewertet, das Backend liest sie): Score = 1 − Grundpreis ÷ Typ-Median. Nur Typ ohne Form oder nur die eigene Historie zählen halb, Streichpreise gar nicht mehr. TOP ab 0,25, also mindestens 25 % unter dem Typ-Median. Am 08.12.: 228 statt 145 TOP-Angebote, Kaufland, Netto, PENNY, Combi und EDEKA zusammen von 22 auf 113. Vorher kamen 85 der 145 von ALDI, weil nur ALDI Streichpreise liefert, und 29 davon waren teurer als üblich."},
       {k:"v3_dauer",fertig:true,e:"🔁",t:"Dauerangebote markieren statt abwerten",effort:"1 h",a:0.3,ref:"A2",neu:true,
        d:"Entschieden am 09.12.: Dauerangebote rutschen nicht nach hinten. Billig bleibt billig, wenn man damit kocht. Sie bekommen nur den neutralen Hinweis 'Dauerpreis'. Betraf am 08.12. 10 von 228 TOP-Angeboten."},
-      {k:"v3_180",e:"📆",t:"Historie auf 180 Tage für haltbare Ware",effort:"1 h",a:0.3,ref:"D9",neu:true,
-       d:"33 % mehr Produkte mit Vergleich. Obst und Gemüse bleiben bei 91 Tagen, sonst verwässern Saisonpreise den Schnitt."},
-      {k:"v3_varianten",e:"🍝",t:"Varianten im Pool zusammenfassen",effort:"1 h",a:0.3,neu:true,
-       d:"Viermal Barilla belegt heute 4 von 50 Plätzen. Gleiche Marke, gleicher Typ und gleicher Preis zählen einmal."},
-      {k:"v3_markt",e:"⚖️",t:"Marktvergleich je Typ",effort:"1 Abend",a:1,ref:"A5",neu:true,
-       d:"Günstigster Anbieter je Typ innerhalb der gewählten Märkte. Beispiel: Spitzkohl bei REWE von 2 € auf 1 € reduziert, bei ALDI im Angebot für 0,80 €. Dann zählt das REWE-Angebot nicht als Ersparnis, und ALDI kommt in den Pool. Grenze: Regalpreise ohne Aktion kennen wir nicht (D11)."},
+      {k:"v3_180",fertig:true,e:"📆",t:"Historie auf 180 Tage für haltbare Ware",effort:"1 h",a:0.3,ref:"D9",neu:true,
+       d:"Läuft seit 09.12.: Die eigene Historie (angebote_mit_historie) schaut 180 statt 91 Tage zurück. Frisches Obst, Gemüse, Salat und Kartoffeln bleiben bei 91 Tagen, sonst verwässern Saisonpreise den Schnitt. Angebote mit eigener Historie: 514 statt 428 (Zutaten 307 statt 261). Dauerpreise 73 statt 45, Bestpreise 97 statt 59. Neue Spalte historie_tage sagt, welcher Zeitraum galt."},
+      {k:"v3_varianten",fertig:true,e:"🍝",t:"Varianten im Pool zusammenfassen",effort:"1 h",a:0.3,neu:true,
+       d:"Im Backend seit 09.12.: Gleiche Marke, gleicher Typ und gleicher Preis beim selben Händler zählen einmal. Die anderen Namen stehen als '(auch: …)' in der Angebotszeile, zum Beispiel CUCINA Fusilli, Penne und Spaghetti für je 0,99 €. Am 09.12. 37 doppelte Plätze weniger. Ohne Marke oder Typ gilt wie bisher der Basisname."},
+      {k:"v3_markt",fertig:true,e:"⚖️",t:"Marktvergleich je Typ",effort:"1 Abend",a:1,ref:"A5",neu:true,
+       d:"Im Backend seit 09.12.: Günstigster Anbieter je Typ und Form innerhalb der Märkte im Pool. Wer pro kg mehr als 10 % über einer anderen Kette liegt, verliert TOP und Ersparnis. Beispiel: Spitzkohl bei REWE von 2 € auf 1 € reduziert, bei ALDI für 0,80 €. Dann zählt REWE nicht als Ersparnis, und ALDI kommt zuerst in den Pool. Mehrere Packungen derselben Kette bleiben unberührt. Für PLZ 33818 mit allen 8 Ketten: 323 von 763 Zutaten-Angeboten sind teurer als bei einer anderen Kette, 29 davon verlieren ihr TOP, die Ersparnis sinkt um 21 von 292 €. Mit der Regel 'höchstens 2 Märkte' (Etappe 4) erst die Märkte wählen, dann vergleichen. Grenze: Regalpreise ohne Aktion kennen wir nicht (D11)."},
       {k:"v3_stufen",fertig:true,e:"🏅",t:"Neutrale Preis-Stufen liefern",effort:"1 h",a:0.3,neu:true,
        d:"Seit 09.12. als preis_hinweis in angebote_bewertet: Dauerpreis, Bestpreis seit 13 Wochen, Letzte Aktion war günstiger, Günstig (TOP), Üblich. Messwerte statt 'Fake'. Die App zeigt sie in Etappe 5."},
     ]
