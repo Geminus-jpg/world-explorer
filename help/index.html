@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 30.11.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 09.12.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -262,7 +262,7 @@ const PHASES=[
     desc:"Erst wenn die App weiß, was ein Produkt ist, kann sie nach Diät filtern und Preise je Zutatentyp vergleichen.",
     items:[
       {k:"v2_stamm",fertig:true,e:"🏷️",t:"Produktstamm mit Klassifizierung",effort:"1–2 Abende",a:1.5,ref:"D5",neu:true,
-       d:"Läuft seit 22.11.: Tabelle produktstamm, Schlüssel ist Händler plus Basisname, passt damit auch auf die Preishistorie. produktstamm.py ordnet nach jedem Abruf neue Produkte mit Haiku 5.5 ein: Typ (Fleisch nach Teilstück, Käse nach Art), Gruppe, Rolle (Zutat, Fertiggericht, Süßes, Getränk, Alkohol, Non-Food), Bio, Tiefkühl, frisch, Stückgewicht und sechs Diät-Flags mit ja, nein oder unklar. Rund 3.900 Produkte sind eingeordnet. Kosten: montags rund 30 Cent, insgesamt etwa 1 bis 1,50 € im Monat."},
+       d:"Läuft seit 22.11.: Tabelle produktstamm, Schlüssel ist Händler plus Basisname, passt damit auch auf die Preishistorie. produktstamm.py ordnet nach jedem Abruf neue Produkte mit Haiku 5.5 ein: Typ (Fleisch nach Teilstück, Käse nach Art), Gruppe, Rolle (Zutat, Fertiggericht, Süßes, Getränk, Alkohol, Non-Food), Bio, Tiefkühl, frisch, Stückgewicht und sechs Diät-Flags mit ja, nein oder unklar. Rund 3.900 Produkte sind eingeordnet. Kosten: montags rund 30 Cent, insgesamt etwa 1 bis 1,50 € im Monat. Seit 07.12. haben Zutaten zusätzlich das Feld form (frisch, tk, konserve, trocken, fertig), und seit 08.12. sind auch die 9.716 älteren Produkte aus der Preishistorie eingeordnet (einmalig rund 1,70 $), zusammen rund 17.600."},
       {k:"v2_stichprobe",fertig:true,e:"🔎",t:"Stichprobe: 100 Einträge von Hand prüfen",effort:"½ Abend",a:0.5,neu:true,
        d:"Erledigt am 30.11.: 100 Einträge geprüft, 26 Werte geändert. Alle 100 sind als geprüft gespeichert, das Skript überschreibt sie nie. 5 Werte, denen ein Filter vertrauen würde, waren falsch, alle bei Namen mit mehreren Sorten ('versch. Sorten', 'oder Salame') oder ALDI-Namen ohne Beschreibung. Entscheidung: Die Flags gelten als grob richtig, kein neuer Prompt. Unklares wird im Rezept markiert (siehe Diät-Filter), dazu kommt der Haftungshinweis im Profil."},
       {k:"v2_grundzutaten",fertig:true,e:"🧂",t:"Grundzutaten aus echten Preisen",effort:"1 Abend",a:1,ref:"D8",neu:true,
@@ -274,24 +274,24 @@ const PHASES=[
   {
     id:"v3",tab:"vor",label:"🎯 Etappe 3",sub:"Preise bewerten",color:C.yellow,
     timeline:"Typ-Referenz und Deal-Score",
-    desc:"Heute fehlt für 86 % der Angebote ein Vergleich, und die Top-Angebote beruhen fast nur auf ungeprüften Streichpreisen.",
+    desc:"Am 06.11. fehlte für 86 % der Angebote ein Vergleich, und die Top-Angebote beruhten fast nur auf ungeprüften Streichpreisen. Seit 08.12. haben 91 % der Zutaten einen Vergleichspreis ihres Typs. Entschieden am 04.12.: Gezählt wird das Preisniveau (billig für diese Zutat), nicht der Rabatt. Die App zeigt die Kosten pro Portion als Hauptzahl, die Ersparnis nur daneben.",
     items:[
-      {k:"v3_typref",e:"📐",t:"Typ-Referenzpreis je Zutatentyp",effort:"1 Abend",a:1,ref:"A3",neu:true,
-       d:"Median €/kg je Typ über 91 Tage, Bio getrennt. Gibt allen Ketten einen Vergleich, auch Kaufland und PENNY ohne eigene Historie."},
-      {k:"p5_2",e:"🕵️",t:"Fake-Deal-Erkennung: Streichpreise prüfen",effort:"1 h",a:0.3,ref:"A1",neu:false,
-       d:"Vergleichspreis = niedrigster belastbarer Wert aus Streichpreis, Aktionsschnitt und Typ-Median. 24 von 36 prüfbaren Streichpreisen sind nicht günstiger als frühere Aktionen. Die Ersparnis wird dadurch kleiner, aber ehrlich."},
-      {k:"v3_score",e:"🎯",t:"Deal-Score v2 mit Vertrauensstufen",effort:"1 Abend",a:1,ref:"A4",neu:true,
-       d:"Eigene Historie vor Typ-Referenz vor Streichpreis, ungeprüfte Streichpreise zählen halb. TOP ab einem Score von 0,12. Im Prototyp steigen Kaufland, Netto, PENNY und REWE von 7 auf 49 Top-Angebote."},
-      {k:"v3_dauer",e:"🔁",t:"Dauerangebote nach hinten",effort:"1 h",a:0.3,ref:"A2",neu:true,
-       d:"ist_daueraktion (51 Angebote) und ist_schlechter_zeitpunkt (6) stehen schon in der View, der Pool nutzt sie nur noch nicht."},
+      {k:"v3_typref",fertig:true,e:"📐",t:"Typ-Referenzpreis je Zutatentyp",effort:"1 Abend",a:1,ref:"A3",neu:true,
+       d:"Läuft seit 07.12.: Tabelle typ_referenz, stündlich neu. Vergleichspreis je Typ und Form (neues Feld im Produktstamm: frisch, tk, konserve, trocken, fertig), damit Express-Reis nicht mit losem Reis und Dosenfisch nicht mit frischem verglichen wird. Erst Median je Produkt, dann über die Produkte, ab 5 Produkten. Frisches Obst und Gemüse 91 Tage, sonst 180. Bio getrennt gerechnet, verglichen wird aber mit konventioneller Ware. Stand 08.12.: 82 % der Zutaten mit Vergleich nach Typ und Form, 9 % nur nach Typ, 9 % ohne. Geprüft mit einer Goldliste aus 44 von Hand bewerteten Angeboten: rund 75 % Übereinstimmung, der Rest ist vor allem Geschmack."},
+      {k:"p5_2",fertig:true,e:"🕵️",t:"Streichpreise prüfen: ehrlicher Vergleichspreis",effort:"1 h",a:0.3,ref:"A1",neu:false,
+       d:"Läuft seit 09.12. (View angebote_bewertet): Vergleichspreis = niedrigster belastbarer Wert aus Streichpreis, eigenem Aktionsschnitt und Typ-Median auf die Packung umgerechnet. Bei 30 von 52 Angeboten mit Streichpreis liegt er darunter, deren Ersparnis sinkt von 37 € auf 16 €. Der Prompt bekommt nur noch diesen Wert als (V:…), den Rabatt aus dem Prospekt nicht mehr."},
+      {k:"v3_score",fertig:true,e:"🎯",t:"Deal-Score v2 nach Preisniveau",effort:"1 Abend",a:1,ref:"A4",neu:true,
+       d:"Läuft seit 09.12. (View angebote_bewertet, das Backend liest sie): Score = 1 − Grundpreis ÷ Typ-Median. Nur Typ ohne Form oder nur die eigene Historie zählen halb, Streichpreise gar nicht mehr. TOP ab 0,25, also mindestens 25 % unter dem Typ-Median. Am 08.12.: 228 statt 145 TOP-Angebote, Kaufland, Netto, PENNY, Combi und EDEKA zusammen von 22 auf 113. Vorher kamen 85 der 145 von ALDI, weil nur ALDI Streichpreise liefert, und 29 davon waren teurer als üblich."},
+      {k:"v3_dauer",fertig:true,e:"🔁",t:"Dauerangebote markieren statt abwerten",effort:"1 h",a:0.3,ref:"A2",neu:true,
+       d:"Entschieden am 09.12.: Dauerangebote rutschen nicht nach hinten. Billig bleibt billig, wenn man damit kocht. Sie bekommen nur den neutralen Hinweis 'Dauerpreis'. Betraf am 08.12. 10 von 228 TOP-Angeboten."},
       {k:"v3_180",e:"📆",t:"Historie auf 180 Tage für haltbare Ware",effort:"1 h",a:0.3,ref:"D9",neu:true,
        d:"33 % mehr Produkte mit Vergleich. Obst und Gemüse bleiben bei 91 Tagen, sonst verwässern Saisonpreise den Schnitt."},
       {k:"v3_varianten",e:"🍝",t:"Varianten im Pool zusammenfassen",effort:"1 h",a:0.3,neu:true,
        d:"Viermal Barilla belegt heute 4 von 50 Plätzen. Gleiche Marke, gleicher Typ und gleicher Preis zählen einmal."},
       {k:"v3_markt",e:"⚖️",t:"Marktvergleich je Typ",effort:"1 Abend",a:1,ref:"A5",neu:true,
        d:"Günstigster Anbieter je Typ innerhalb der gewählten Märkte. Beispiel: Spitzkohl bei REWE von 2 € auf 1 € reduziert, bei ALDI im Angebot für 0,80 €. Dann zählt das REWE-Angebot nicht als Ersparnis, und ALDI kommt in den Pool. Grenze: Regalpreise ohne Aktion kennen wir nicht (D11)."},
-      {k:"v3_stufen",e:"🏅",t:"Neutrale Preis-Stufen liefern",effort:"1 h",a:0.3,neu:true,
-       d:"Bestpreis seit 13 Wochen, Günstig, Üblicher Aktionspreis, Letzte Aktion war günstiger, Dauerpreis. Messwerte statt 'Fake'. Die App zeigt sie in Etappe 5."},
+      {k:"v3_stufen",fertig:true,e:"🏅",t:"Neutrale Preis-Stufen liefern",effort:"1 h",a:0.3,neu:true,
+       d:"Seit 09.12. als preis_hinweis in angebote_bewertet: Dauerpreis, Bestpreis seit 13 Wochen, Letzte Aktion war günstiger, Günstig (TOP), Üblich. Messwerte statt 'Fake'. Die App zeigt sie in Etappe 5."},
     ]
   },
   {
