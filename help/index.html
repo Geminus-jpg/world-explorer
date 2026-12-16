@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 09.12.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 15.12.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -297,24 +297,24 @@ const PHASES=[
   {
     id:"v4",tab:"vor",label:"🍳 Etappe 4",sub:"Rezept-Pipeline",color:C.yellow,
     timeline:"Prompt v2, Prüfer, Tor A",
-    desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei.",
+    desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei. Reihenfolge (10.12.): Woche und Abruf, Pool, Erzeugung, Qualität, Tor A. Block 1 (Woche und Abruf) fertig am 15.12.",
     items:[
       {k:"v4_diaet",e:"🥗",t:"Diät- und Allergie-Filter im Pool",effort:"½ Abend",a:0.5,neu:true,
        d:"Auf Basis der Flags aus dem Produktstamm. Ein vegetarisches Profil verschenkt heute 16 von 50 Plätzen an Fleisch und Fisch. Die Quoten werden danach neu verteilt. Entscheidung vom 30.11.: Raus fliegt nur, was sicher nicht passt, zum Beispiel Laktose 'ja' bei einem laktosefreien Profil. 'Unklar' bleibt im Pool und bekommt an der Zutat im Rezept und auf der Einkaufsliste einen Hinweis, etwa '⚠️ Nicht sicher laktosefrei, Zutatenliste prüfen'."},
       {k:"v4_pool",e:"🧺",t:"Pool-Regeln schärfen",effort:"½ Abend",a:0.5,neu:true,
-       d:"Unklare Angebote raus. Deckel für teure Einzelstücke, Vorschlag 6 € je Portion (der T-Bone kam auf 10,66 €). Ein-Tages-Angebote nicht für geteilte Packungen. Ein zu kleiner Pool führt zu einer klaren Meldung statt zu schwachen Rezepten."},
+       d:"Unklare Angebote raus. Deckel für teure Einzelstücke: 6 € je Portion (entschieden 10.12., der T-Bone kam auf 10,66 €; ein Steak kann TOP sein, weil es billig für ein Steak ist). Ein-Tages-Angebote nicht für geteilte Packungen. Ein zu kleiner Pool führt zu einer klaren Meldung statt zu schwachen Rezepten."},
       {k:"n_marktgrenze",e:"🛒",t:"Höchstens 2 Märkte pro Woche",effort:"1 Abend",a:1,ref:"R7",neu:true,
-       d:"Entschieden am 10.11. für den Test: Im Profil bleiben alle gewählten Märkte. Pro Woche nimmt der Pool nur die 2 Märkte mit den besten Angeboten, bei einem gewählten Markt nur diesen. Die Einkaufsliste hat damit höchstens 2 Läden. Nach dem Test zeigt die Messung 'Märkte pro Einkauf', ob die Grenze bleibt oder ein Regler ins Profil kommt."},
-      {k:"v4_woche",e:"📅",t:"Planungswoche und Jahreswechsel",effort:"½ Abend",a:0.5,neu:true,
-       d:"Ab Samstag zählt die nächste Woche, sonntags kommen Angebote ab Montag in den Pool. Woche und Jahr beide aus isocalendar(), sonst gibt es vom 01. bis 03.01.2027 einen leeren Cache. Voraussetzung für den Sonntags-Cron."},
-      {k:"v1_sonntagcron",e:"⏰",t:"Sonntags-Abruf als Cron",effort:"15 min",a:0.1,ref:"D3",neu:true,
-       d:"Lohnt sich: Der Handlauf am 08.11. holte 1.300 Angebote ab Montag, für 7 von 8 Ketten fast die ganze Woche. EDEKA kam erst mit 47 von sonst rund 265. Der Lauf löscht aber alles, was noch bis Sonntag gilt. Deshalb erst zusammen mit der Planungswoche einschalten, gestartet über den pünktlichen Abruf aus Etappe 1. Seit 30.11. startet der Montagsabruf erst um 10:00, weil EDEKA um 06:00 zweimal unvollständig war (46 und 122 statt rund 250). Drei Läufe pro Woche brauchen rund 650 Actions-Minuten im Monat, GitHub Free enthält 2.000."},
+       d:"Entschieden am 10.11. für den Test: Im Profil bleiben alle gewählten Märkte. Pro Woche nimmt der Pool nur die 2 Märkte mit den besten Angeboten, bei einem gewählten Markt nur diesen. Entschieden am 10.12.: 'Beste' heißt die höchste Summe der Deal-Scores aller Zutaten, die nach dem Diät-Filter zum Profil passen. Die Einkaufsliste hat damit höchstens 2 Läden. Nach dem Test zeigt die Messung 'Märkte pro Einkauf', ob die Grenze bleibt oder ein Regler ins Profil kommt."},
+      {k:"v4_woche",fertig:true,e:"📅",t:"Planungswoche und Jahreswechsel",effort:"½ Abend",a:0.5,neu:true,
+       d:"Fertig am 15.12. Entschieden am 15.12.: Ab Sonntag zählt die nächste Woche, nicht ab Samstag, denn ein Samstagsplan nutzte Angebote, die fast alle am selben Abend enden. Sonntags kommen die Angebote ab Montag in den Pool. Woche und Jahr beide aus isocalendar() und in deutscher Zeit, Backend und App rechnen gleich. Der 01.–03.01.2027 bleibt so in KW 53 von 2026 statt in einem leeren Cache. Sonntags vor dem Abruf meldet die App 'Die Angebote ab Montag kommen heute gegen Mittag', denn am 15.12. galten am nächsten Montag erst 53 Angebote von ALDI Nord und 0 bis 2 je andere Kette."},
+      {k:"v1_sonntagcron",fertig:true,e:"⏰",t:"Sonntags-Abruf als Cron",effort:"15 min",a:0.1,ref:"D3",neu:true,
+       d:"Läuft ab 20.12.: pg_cron startet sonntags um 12:00 Uhr (11:00 UTC) den pünktlichen Abruf, die GitHub-Reserve steht auf 14:00 Uhr. Der Handlauf am 08.11. holte 1.300 Angebote ab Montag, EDEKA aber erst 49 von rund 230; das holt der Montagslauf um 10:00 nach. Sonntags löschen die Scraper nur Abgelaufenes, was noch gilt (etwa ALDIs Donnerstag bis Mittwoch), räumt der Montag auf. Der Datenwächter vergleicht Sonntagsläufe nur mit Sonntagsläufen, sonst wäre EDEKA jeden Sonntag rot. Drei Läufe pro Woche brauchen rund 650 Actions-Minuten im Monat, GitHub Free enthält 2.000."},
       {k:"v4_backend",e:"🧮",t:"Backend rechnet Kosten und Ersparnis",effort:"1 Abend",a:1,ref:"R1",neu:true,
-       d:"Das Modell liefert Menge und Einheit, das Backend rechnet estimatedCost und savedAmount exakt, mit dem ehrlichen Vergleichspreis aus Etappe 3. Spart vermutlich Denk-Tokens und damit Wartezeit."},
+       d:"Das Modell liefert Menge und Einheit, das Backend rechnet estimatedCost und savedAmount exakt, mit dem ehrlichen Vergleichspreis aus Etappe 3. Spart vermutlich Denk-Tokens und damit Wartezeit. Entschieden am 10.12.: Kosten pro Portion = verbrauchte Menge anteilig, inklusive Grundzutaten zu den Monatspreisen. Die Kassensumme mit ganzen Packungen kommt in Etappe 5."},
       {k:"v4_prompt",e:"📝",t:"Prompt v2 einbauen",effort:"½ Abend",a:0.5,neu:true,
        d:"System-Prompt mit Prioritäten und Diät-Block, Daten in Tags, Angebotszeilen mit TOP und frisch, Schema mit menge, einheit und sorte. Der Entwurf steht komplett im Dokument."},
       {k:"v4_pruefer",e:"✅",t:"Prüfer nach der Antwort",effort:"1 Abend",a:1,ref:"R2",neu:true,
-       d:"Diät, 'Nicht essen' mit Wortgrenzen, Packungen, 8 Rezepte mit je einem Angebot, jede Zutat in einem Schritt, Name passt zu den Zutaten, cookTime, kcal zum Ziel. Treffer landen in feedback."},
+       d:"Diät, 'Nicht essen' mit Wortgrenzen, Packungen, 8 Rezepte mit je einem Angebot, jede Zutat in einem Schritt, Name passt zu den Zutaten, cookTime, kcal zum Ziel. Treffer landen in feedback. Entschieden am 10.12.: Harte Fehler (Diät, 'Nicht essen', kein Angebot) werden einmal repariert, sonst fliegt das Rezept raus (dann 7 statt 8). Weiche Fehler (kcal, Name, cookTime knapp drüber) landen nur in feedback."},
       {k:"v4_reparatur",e:"🔧",t:"Einzelne Rezepte reparieren",effort:"1 Abend",a:1,ref:"R3",neu:true,
        d:"Fällt ein Rezept durch den Prüfer, wird nur dieses neu erzeugt statt alle 8. Geteilte Packungen bleiben erhalten."},
       {k:"v4_tippfehler",e:"🔤",t:"Tippfehler bei 'Nicht essen' erkennen",effort:"½ Abend",a:0.5,neu:true,
@@ -324,7 +324,7 @@ const PHASES=[
       {k:"v4_verlauf",e:"🔄",t:"Keine Wiederholungen",effort:"1 h",a:0.3,neu:true,
        d:"Die Namen der Gerichte aus den letzten 2 Wochen gehen mit in den Prompt."},
       {k:"v4_tor",gate:true,e:"🚦",t:"Tor A: Rezepttest bestanden",effort:"1–2 Abende",a:1.5,ref:"R4",neu:true,
-       d:"Angebote einfrieren, modell_vergleich.py auf 6 Profile erweitern, 5 Varianten laufen lassen (zusammen unter 1 $). Bestanden bei 0 Diät-Verstößen, 0 Frischware-Resten über 10 %, 8 von 8 Rezepten mit Angebot, 0 Zutaten ohne Schritt und 0 Rezepten über dem Zeitlimit. Dazu 2 Rezepte je Variante lesen und eins nachkochen. Danach Modell und Effort festlegen."},
+       d:"Angebote einfrieren, modell_vergleich.py auf 6 Profile erweitern, 5 Varianten laufen lassen (zusammen unter 1 $). Bestanden bei 0 Diät-Verstößen, 0 Frischware-Resten über 10 %, 8 von 8 Rezepten mit Angebot, 0 Zutaten ohne Schritt und 0 Rezepten über dem Zeitlimit. Dazu 2 Rezepte je Variante lesen und eins nachkochen. Danach Modell und Effort festlegen. Festgelegt am 10.12.: Profile 1) Janis: Zunehmen, 1 Person, ALDI und Lidl 2) Familie, 3 Personen 3) Vegetarisch und Abnehmen 4) Vegan 5) Laktosefrei mit Tippfehlern bei 'Nicht essen' 6) ALDI SÜD, PLZ 75245, 20 Minuten. Varianten: Haiku 5.5 low, medium, high und Sonnet 5.5 low, medium."},
     ]
   },
   {
