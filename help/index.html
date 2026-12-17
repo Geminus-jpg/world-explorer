@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 16.12.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 17.12.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -297,7 +297,7 @@ const PHASES=[
   {
     id:"v4",tab:"vor",label:"🍳 Etappe 4",sub:"Rezept-Pipeline",color:C.yellow,
     timeline:"Prompt v2, Prüfer, Tor A",
-    desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei. Reihenfolge (10.12.): Woche und Abruf, Pool, Erzeugung, Qualität, Tor A. Block 1 (Woche und Abruf) fertig am 15.12., Block 2 (Pool) am 16.12.",
+    desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei. Reihenfolge (10.12.): Woche und Abruf, Pool, Erzeugung, Qualität, Tor A. Block 1 (Woche und Abruf) fertig am 15.12., Block 2 (Pool) am 16.12., Block 3 (Erzeugung) am 17.12.",
     items:[
       {k:"v4_diaet",fertig:true,e:"🥗",t:"Diät- und Allergie-Filter im Pool",effort:"½ Abend",a:0.5,neu:true,
        d:"Fertig am 16.12.: Die View angebote_bewertet hat jetzt die Flags aus dem Produktstamm (vegetarisch, vegan, Schwein, Gluten, Laktose, Nüsse). Raus fliegt nur, was sicher nicht passt (Entscheidung vom 30.11.). Unklares bleibt im Pool und zeigt im Rezept und auf der Einkaufsliste zum Beispiel '⚠️ Nicht sicher laktosefrei, Zutatenliste prüfen'. Halal nimmt Schwein raus, Alkohol ist über den Produktstamm ohnehin draußen. Low Carb und Keto regelt weiter der Prompt. Freie Plätze einer Gruppe gehen anteilig an die anderen: Ein vegetarisches Profil bekam am 16.12. statt 16 Fleischplätzen 13 Gemüse, 11 Milch, 13 Vorrat und 13 Sonstiges."},
@@ -309,20 +309,20 @@ const PHASES=[
        d:"Fertig am 15.12. Entschieden am 15.12.: Ab Sonntag zählt die nächste Woche, nicht ab Samstag, denn ein Samstagsplan nutzte Angebote, die fast alle am selben Abend enden. Sonntags kommen die Angebote ab Montag in den Pool. Woche und Jahr beide aus isocalendar() und in deutscher Zeit, Backend und App rechnen gleich. Der 01.–03.01.2027 bleibt so in KW 53 von 2026 statt in einem leeren Cache. Sonntags vor dem Abruf meldet die App 'Die Angebote ab Montag kommen heute gegen Mittag', denn am 15.12. galten am nächsten Montag erst 53 Angebote von ALDI Nord und 0 bis 2 je andere Kette."},
       {k:"v1_sonntagcron",fertig:true,e:"⏰",t:"Sonntags-Abruf als Cron",effort:"15 min",a:0.1,ref:"D3",neu:true,
        d:"Läuft ab 20.12.: pg_cron startet sonntags um 12:00 Uhr (11:00 UTC) den pünktlichen Abruf, die GitHub-Reserve steht auf 14:00 Uhr. Der Handlauf am 08.11. holte 1.300 Angebote ab Montag, EDEKA aber erst 49 von rund 230; das holt der Montagslauf um 10:00 nach. Sonntags löschen die Scraper nur Abgelaufenes, was noch gilt (etwa ALDIs Donnerstag bis Mittwoch), räumt der Montag auf. Der Datenwächter vergleicht Sonntagsläufe nur mit Sonntagsläufen, sonst wäre EDEKA jeden Sonntag rot. Drei Läufe pro Woche brauchen rund 650 Actions-Minuten im Monat, GitHub Free enthält 2.000."},
-      {k:"v4_backend",e:"🧮",t:"Backend rechnet Kosten und Ersparnis",effort:"1 Abend",a:1,ref:"R1",neu:true,
-       d:"Das Modell liefert Menge und Einheit, das Backend rechnet estimatedCost und savedAmount exakt, mit dem ehrlichen Vergleichspreis aus Etappe 3. Spart vermutlich Denk-Tokens und damit Wartezeit. Entschieden am 10.12.: Kosten pro Portion = verbrauchte Menge anteilig, inklusive Grundzutaten zu den Monatspreisen. Die Kassensumme mit ganzen Packungen kommt in Etappe 5."},
+      {k:"v4_backend",fertig:true,e:"🧮",t:"Backend rechnet Kosten und Ersparnis",effort:"1 Abend",a:1,ref:"R1",neu:true,
+       d:"Fertig am 17.12. (kosten.py): Das Modell liefert menge und einheit, das Backend rechnet estimatedCost und savedAmount. Kosten anteilig nach verbrauchter Menge inklusive Grundzutaten zu den Monatspreisen (entschieden 10.12.), 1 EL = 15 ml, 1 TL = 5 ml, 1 Prise = 0,5 g, 1 Zehe = 5 g. Zutaten ohne Angebot und ohne Grundpreis, etwa Paprika, kosten den Typ-Median aus Etappe 3. Ersparnis nur mit dem ehrlichen Vergleichspreis. Was sich gar nicht bepreisen lässt, landet als 'Ohne Preis gerechnet' in feedback. Die Kassensumme mit ganzen Packungen kommt in Etappe 5."},
       {k:"v4_prompt",e:"📝",t:"Prompt v2 einbauen",effort:"½ Abend",a:0.5,neu:true,
-       d:"System-Prompt mit Prioritäten und Diät-Block, Daten in Tags, Angebotszeilen mit TOP und frisch, Schema mit menge, einheit und sorte. Der Entwurf steht komplett im Dokument."},
+       d:"Eingebaut am 17.12. (prompt_v2.py), offen ist der Probelauf mit Haiku: modell_vergleich.py Janis haiku. System-Prompt mit Prioritäten und Diät-Block, Daten in Tags, Angebotszeilen mit frisch, TK, TOP, Sorte und Staffel, ohne Vergleichspreis. Schema mit menge, einheit (g, ml, Stück, EL, TL, Prise, Zehe, Bund) und sorte. Die App zeigt die Sorte im Rezept und auf der Einkaufsliste."},
       {k:"v4_pruefer",e:"✅",t:"Prüfer nach der Antwort",effort:"1 Abend",a:1,ref:"R2",neu:true,
        d:"Diät, 'Nicht essen' mit Wortgrenzen, Packungen, 8 Rezepte mit je einem Angebot, jede Zutat in einem Schritt, Name passt zu den Zutaten, cookTime, kcal zum Ziel. Treffer landen in feedback. Entschieden am 10.12.: Harte Fehler (Diät, 'Nicht essen', kein Angebot) werden einmal repariert, sonst fliegt das Rezept raus (dann 7 statt 8). Weiche Fehler (kcal, Name, cookTime knapp drüber) landen nur in feedback."},
       {k:"v4_reparatur",e:"🔧",t:"Einzelne Rezepte reparieren",effort:"1 Abend",a:1,ref:"R3",neu:true,
        d:"Fällt ein Rezept durch den Prüfer, wird nur dieses neu erzeugt statt alle 8. Geteilte Packungen bleiben erhalten."},
       {k:"v4_tippfehler",e:"🔤",t:"Tippfehler bei 'Nicht essen' erkennen",effort:"½ Abend",a:0.5,neu:true,
        d:"In den Profilen stehen schon 'Lach' und 'Tomtaten'. Der Prüfer vergleicht unscharf (Lachs, Tomaten) und behandelt solche Treffer wie einen Verstoß."},
-      {k:"v4_robust",e:"🛟",t:"Robuste API-Aufrufe",effort:"1 h",a:0.3,neu:true,
-       d:"stop_reason und refusal auswerten. Gesamtzeit höchstens 280 s, denn Railway trennt Anfragen nach 5 Minuten ohne Daten. 'Nicht essen' auf 200 Zeichen begrenzen."},
-      {k:"v4_verlauf",e:"🔄",t:"Keine Wiederholungen",effort:"1 h",a:0.3,neu:true,
-       d:"Die Namen der Gerichte aus den letzten 2 Wochen gehen mit in den Prompt."},
+      {k:"v4_robust",fertig:true,e:"🛟",t:"Robuste API-Aufrufe",effort:"1 h",a:0.3,neu:true,
+       d:"Fertig am 17.12.: Gesamtzeit höchstens 280 s, der zweite Versuch bekommt nur die Restzeit und entfällt unter 60 s. Eine Ablehnung (refusal) wird nicht wiederholt und meldet 'Prüf bitte deine Einträge unter Mag ich nicht'. Jeder andere stop_reason als end_turn gilt als Fehler. 'Nicht essen' höchstens 200 Zeichen, je Eintrag 40, im Profil und im Prompt."},
+      {k:"v4_verlauf",fertig:true,e:"🔄",t:"Keine Wiederholungen",effort:"1 h",a:0.3,neu:true,
+       d:"Fertig am 17.12.: Die Gerichte der zwei Wochen davor stehen im Prompt unter <verlauf>, auch über den Jahreswechsel. Beim Neu-Erzeugen zählen auch die, die gerade im Plan stehen. Dazu wie bisher Gekochtes und Bewertungen."},
       {k:"v4_tor",gate:true,e:"🚦",t:"Tor A: Rezepttest bestanden",effort:"1–2 Abende",a:1.5,ref:"R4",neu:true,
        d:"Angebote einfrieren, modell_vergleich.py auf 6 Profile erweitern, 5 Varianten laufen lassen (zusammen unter 1 $). Bestanden bei 0 Diät-Verstößen, 0 Frischware-Resten über 10 %, 8 von 8 Rezepten mit Angebot, 0 Zutaten ohne Schritt und 0 Rezepten über dem Zeitlimit. Dazu 2 Rezepte je Variante lesen und eins nachkochen. Danach Modell und Effort festlegen. Festgelegt am 10.12.: Profile 1) Janis: Zunehmen, 1 Person, ALDI und Lidl 2) Familie, 3 Personen 3) Vegetarisch und Abnehmen 4) Vegan 5) Laktosefrei mit Tippfehlern bei 'Nicht essen' 6) ALDI SÜD, PLZ 75245, 20 Minuten. Varianten: Haiku 5.5 low, medium, high und Sonnet 5.5 low, medium."},
     ]
