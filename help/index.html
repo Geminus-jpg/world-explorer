@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 15.12.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 16.12.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -297,14 +297,14 @@ const PHASES=[
   {
     id:"v4",tab:"vor",label:"🍳 Etappe 4",sub:"Rezept-Pipeline",color:C.yellow,
     timeline:"Prompt v2, Prüfer, Tor A",
-    desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei. Reihenfolge (10.12.): Woche und Abruf, Pool, Erzeugung, Qualität, Tor A. Block 1 (Woche und Abruf) fertig am 15.12.",
+    desc:"Diät-Regeln werden hart geprüft, das Backend rechnet, und erst ein Test mit 6 Profilen gibt den Weg frei. Reihenfolge (10.12.): Woche und Abruf, Pool, Erzeugung, Qualität, Tor A. Block 1 (Woche und Abruf) fertig am 15.12., Block 2 (Pool) am 16.12.",
     items:[
-      {k:"v4_diaet",e:"🥗",t:"Diät- und Allergie-Filter im Pool",effort:"½ Abend",a:0.5,neu:true,
-       d:"Auf Basis der Flags aus dem Produktstamm. Ein vegetarisches Profil verschenkt heute 16 von 50 Plätzen an Fleisch und Fisch. Die Quoten werden danach neu verteilt. Entscheidung vom 30.11.: Raus fliegt nur, was sicher nicht passt, zum Beispiel Laktose 'ja' bei einem laktosefreien Profil. 'Unklar' bleibt im Pool und bekommt an der Zutat im Rezept und auf der Einkaufsliste einen Hinweis, etwa '⚠️ Nicht sicher laktosefrei, Zutatenliste prüfen'."},
-      {k:"v4_pool",e:"🧺",t:"Pool-Regeln schärfen",effort:"½ Abend",a:0.5,neu:true,
-       d:"Unklare Angebote raus. Deckel für teure Einzelstücke: 6 € je Portion (entschieden 10.12., der T-Bone kam auf 10,66 €; ein Steak kann TOP sein, weil es billig für ein Steak ist). Ein-Tages-Angebote nicht für geteilte Packungen. Ein zu kleiner Pool führt zu einer klaren Meldung statt zu schwachen Rezepten."},
-      {k:"n_marktgrenze",e:"🛒",t:"Höchstens 2 Märkte pro Woche",effort:"1 Abend",a:1,ref:"R7",neu:true,
-       d:"Entschieden am 10.11. für den Test: Im Profil bleiben alle gewählten Märkte. Pro Woche nimmt der Pool nur die 2 Märkte mit den besten Angeboten, bei einem gewählten Markt nur diesen. Entschieden am 10.12.: 'Beste' heißt die höchste Summe der Deal-Scores aller Zutaten, die nach dem Diät-Filter zum Profil passen. Die Einkaufsliste hat damit höchstens 2 Läden. Nach dem Test zeigt die Messung 'Märkte pro Einkauf', ob die Grenze bleibt oder ein Regler ins Profil kommt."},
+      {k:"v4_diaet",fertig:true,e:"🥗",t:"Diät- und Allergie-Filter im Pool",effort:"½ Abend",a:0.5,neu:true,
+       d:"Fertig am 16.12.: Die View angebote_bewertet hat jetzt die Flags aus dem Produktstamm (vegetarisch, vegan, Schwein, Gluten, Laktose, Nüsse). Raus fliegt nur, was sicher nicht passt (Entscheidung vom 30.11.). Unklares bleibt im Pool und zeigt im Rezept und auf der Einkaufsliste zum Beispiel '⚠️ Nicht sicher laktosefrei, Zutatenliste prüfen'. Halal nimmt Schwein raus, Alkohol ist über den Produktstamm ohnehin draußen. Low Carb und Keto regelt weiter der Prompt. Freie Plätze einer Gruppe gehen anteilig an die anderen: Ein vegetarisches Profil bekam am 16.12. statt 16 Fleischplätzen 13 Gemüse, 11 Milch, 13 Vorrat und 13 Sonstiges."},
+      {k:"v4_pool",fertig:true,e:"🧺",t:"Pool-Regeln schärfen",effort:"½ Abend",a:0.5,neu:true,
+       d:"Fertig am 16.12.: Nur Zutaten laut Produktstamm, also keine Fertiggerichte, Snacks, Getränke oder Alkohol (Knödel, Gnocchi und Spätzle bleiben). Angebote mit unklarer Menge raus. Deckel 6 € je Portion für Fleisch und Fisch (entschieden 10.12.): kg-Preis mal 200 g Fleisch, 150 g Fisch oder 75 g Aufschnitt, T-Bone und Tomahawk zählen am Stück. Am 16.12. fielen für PLZ 33818 so 9 Angebote raus, etwa Rinderfilet, Entrecôte und Kaviar, Lachs und Garnelen blieben. Ein-Tages-Frischware, die geteilt werden müsste, bleibt draußen. Unter 25 passenden Angeboten gibt es eine klare Meldung statt Rezepten, zum Beispiel bei Vegan mit nur Lidl (21)."},
+      {k:"n_marktgrenze",fertig:true,e:"🛒",t:"Höchstens 2 Märkte pro Woche",effort:"1 Abend",a:1,ref:"R7",neu:true,
+       d:"Fertig am 16.12.: Im Profil bleiben alle gewählten Märkte, der Pool nimmt pro Woche die 2 mit der höchsten Summe der Deal-Scores aller Zutaten, die nach Pool-Regeln und Diät-Filter passen. Gezählt werden nur positive Scores, damit ein großer Prospekt nicht bestraft wird. Danach läuft der Marktvergleich nur noch zwischen diesen beiden. Die Märkte der Woche stehen im Prompt und im Cache (store_filter). Am 16.12. etwa: Familie mit ALDI, Lidl und REWE bekam Lidl und REWE. Nach dem Test zeigt die Messung 'Märkte pro Einkauf', ob die Grenze bleibt oder ein Regler ins Profil kommt."},
       {k:"v4_woche",fertig:true,e:"📅",t:"Planungswoche und Jahreswechsel",effort:"½ Abend",a:0.5,neu:true,
        d:"Fertig am 15.12. Entschieden am 15.12.: Ab Sonntag zählt die nächste Woche, nicht ab Samstag, denn ein Samstagsplan nutzte Angebote, die fast alle am selben Abend enden. Sonntags kommen die Angebote ab Montag in den Pool. Woche und Jahr beide aus isocalendar() und in deutscher Zeit, Backend und App rechnen gleich. Der 01.–03.01.2027 bleibt so in KW 53 von 2026 statt in einem leeren Cache. Sonntags vor dem Abruf meldet die App 'Die Angebote ab Montag kommen heute gegen Mittag', denn am 15.12. galten am nächsten Montag erst 53 Angebote von ALDI Nord und 0 bis 2 je andere Kette."},
       {k:"v1_sonntagcron",fertig:true,e:"⏰",t:"Sonntags-Abruf als Cron",effort:"15 min",a:0.1,ref:"D3",neu:true,
