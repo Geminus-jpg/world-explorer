@@ -670,7 +670,19 @@
   }
   const istIrgendeinDeal = d => hasOfficialDiscount(d) || isHistDeal(d);
 
+  // Preis-Stufen aus Etappe 3 (preis_hinweis in angebote_bewertet), dieselben
+  // Begriffe wie in der App. Fehlen sie (View nicht erreichbar), gilt die alte
+  // 90-Tage-Stufe weiter.
+  const HINWEIS_PILL = {
+    bestpreis:                ["best",  "🏆 Bestpreis seit 13 Wochen", "So günstig gab es das in 13 Wochen nicht"],
+    guenstig:                 ["best",  "👍 Günstig",                  "Günstig für diese Zutat, im Vergleich zu anderen Produkten der Art"],
+    letzte_aktion_guenstiger: ["teuer", "↘ Letzte Aktion war günstiger", "Bei der letzten Aktion war es billiger"],
+    dauerpreis:               ["",      "🔁 Dauerpreis",               "Seit Wochen derselbe Preis, kein echtes Angebot"],
+    ueblich:                  ["",      "😐 Üblich",                   "Üblicher Preis für diese Zutat"],
+  };
   function stufenPill(d) {
+    const h = HINWEIS_PILL[d.preis_hinweis];
+    if (h) return `<span class="pill ${h[0]}" title="${h[2]}">${h[1]}</span>`;
     if (d.ist_daueraktion) return `<span class="pill" title="Seit Wochen immer derselbe Aktionspreis">🔁 Daueraktion</span>`;
     switch (d.preis_stufe) {
       case "bestpreis": return `<span class="pill best" title="Günstiger als in den letzten 90 Tagen">🏆 Bestpreis</span>`;
@@ -923,7 +935,7 @@
   async function ladeAngebote() {
     try {
       const plz = PLZ;
-      const [raw, haendlerRows] = await Promise.all([
+      const [raw, haendlerRows, hinweisRows] = await Promise.all([
         sbAll(
           `angebote_seite?select=*` +
           `&gueltig_ab=lte.${HEUTE}&gueltig_bis=gte.${HEUTE}` +
@@ -932,13 +944,18 @@
           `&order=gueltig_ab.desc,id.asc`
         ),
         sb(`haendler_aktuell?select=haendler`),
+        // Preis-Stufen der App, rund 1 s, ohne sie bleibt es bei den alten Pillen
+        sbAll(`angebote_bewertet?select=id,preis_hinweis&gueltig_ab=lte.${HEUTE}&gueltig_bis=gte.${HEUTE}&preis_hinweis=not.is.null&order=id.asc`)
+          .catch(e => { console.warn("Preis-Stufen nicht geladen:", e); return []; }),
       ]);
+      const hinweisVon = Object.fromEntries(hinweisRows.map(r => [r.id, r.preis_hinweis]));
+      for (const d of raw) if (hinweisVon[d.id]) d.preis_hinweis = hinweisVon[d.id];
       const haendler = haendlerRows.map(r => r.haendler).filter(Boolean).sort((a, b) => a.localeCompare(b, "de"));
 
       // ALDI Nord gilt überall und zeigt daher nicht, dass die PLZ Daten hat
       if (!raw.some(d => (d.plz || []).length > 0)) {
         const hinweis = document.getElementById("plz-hinweis");
-        hinweis.textContent = `Für die PLZ ${plz} liegen noch keine Prospekte vor. Bis zum nächsten Abruf (montags und donnerstags) siehst du nur ALDI.`;
+        hinweis.textContent = `Für die PLZ ${plz} liegen noch keine Prospekte vor. Bis zum nächsten Abruf (sonntags, montags und donnerstags) siehst du nur ALDI.`;
         hinweis.style.display = "block";
       }
 
