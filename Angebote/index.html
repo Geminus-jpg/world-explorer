@@ -580,6 +580,9 @@
   const kurzDatum = str => datumAus(str).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
 
   const HEUTE = isoLokal(new Date());
+  // Sonntags zeigt die Seite schon die Angebote ab Montag (wie die App seit Etappe 4).
+  // Sonst bliebe sie sonntags fast leer: die alte Woche endet samstags.
+  const STICHTAG = new Date().getDay() === 0 ? isoLokal(new Date(Date.now() + 86400000)) : HEUTE;
   const AKT_MONTAG = isoLokal(montag(new Date()));
   const kw = isoKW(new Date());
   document.getElementById("kw-badge").textContent = `KW ${kw}`;
@@ -938,14 +941,14 @@
       const [raw, haendlerRows, hinweisRows] = await Promise.all([
         sbAll(
           `angebote_seite?select=*` +
-          `&gueltig_ab=lte.${HEUTE}&gueltig_bis=gte.${HEUTE}` +
+          `&gueltig_ab=lte.${STICHTAG}&gueltig_bis=gte.${HEUTE}` +
           // Leere PLZ-Liste = gilt überall (ALDI Nord)
           `&and=(or(ist_historischer_deal.is.true,normalpreis.not.is.null),or(plz.cs.{${plz}},plz.eq.{}))` +
           `&order=gueltig_ab.desc,id.asc`
         ),
         sb(`haendler_aktuell?select=haendler`),
         // Preis-Stufen der App, rund 1 s, ohne sie bleibt es bei den alten Pillen
-        sbAll(`angebote_bewertet?select=id,preis_hinweis&gueltig_ab=lte.${HEUTE}&gueltig_bis=gte.${HEUTE}&preis_hinweis=not.is.null&order=id.asc`)
+        sbAll(`angebote_bewertet?select=id,preis_hinweis&gueltig_ab=lte.${STICHTAG}&gueltig_bis=gte.${HEUTE}&preis_hinweis=not.is.null&order=id.asc`)
           .catch(e => { console.warn("Preis-Stufen nicht geladen:", e); return []; }),
       ]);
       const hinweisVon = Object.fromEntries(hinweisRows.map(r => [r.id, r.preis_hinweis]));
@@ -1013,7 +1016,7 @@
       });
   }
 
-  const istAktiv = d => d.gueltig_bis >= HEUTE && (!d.gueltig_ab || d.gueltig_ab <= HEUTE);
+  const istAktiv = d => d.gueltig_bis >= HEUTE && (!d.gueltig_ab || d.gueltig_ab <= STICHTAG);
   const passtPlz = d => !d.plz || d.plz.length === 0 || d.plz.includes(PLZ);
 
   // Zähler im Tab: aktuell gültige Knaller ≥ 50 % für meine PLZ
