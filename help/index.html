@@ -361,6 +361,23 @@ const PHASES=[
     ]
   },
   {
+    id:"v5b",tab:"vor",label:"🧺 Etappe 5b",sub:"Einkauf, Zeit und Limit",color:C.cyan,
+    timeline:"Aus dem Gespräch vom 20.12.",
+    desc:"Fünf Punkte aus den Notizen vom 20.12., entschieden am 21.12.: Sie kommen vor das Hosting, damit Etappe 6 den fertigen Code ausrollt. Alles andere aus den Notizen steht in Phase 4.",
+    items:[
+      {k:"v5b_raeucher",e:"🐟",t:"Räucherfisch muss aufgehen",effort:"1 h",a:0.3,neu:true,
+       d:"Gefunden am 21.12.: Die Fischerstolz Lachsforelle (642 g) ging ohne 'frisch' an Haiku, obwohl der Produktstamm sie als frisch führt. Für das Modell war sie damit haltbar, ein Rezept nahm 200 g, rund 440 g blieben übrig. Räucherfisch (und prüfen: Aufschnitt, Käse am Stück) bekommt 'frisch' und muss aufgehen. Dazu: Bei ganzem Fisch ist der essbare Anteil deutlich kleiner als das Packungsgewicht."},
+      {k:"v5b_liste",e:"🛒",t:"Einkaufsliste nach Laden sortieren",effort:"½ Abend",a:0.5,neu:true,
+       d:"Je ein Abschnitt pro Markt der Woche. Zutaten ohne Angebot (Sahne, Parmesan, Butter, Eier, Mais …) kommen in den Abschnitt des Discounters unter den beiden Märkten, sonst in 'Überall'. Echte Regalpreise je Markt gibt es nicht (Marktguru liefert nur Angebote, normalpreise hat einen Preis pro Zutat), deshalb kein Preisvergleich, nur die Zuordnung."},
+      {k:"v5b_maerkte",e:"🏪",t:"1 Markt statt 2, wenn es sich nicht lohnt",effort:"1 Abend",a:1,ref:"R7",neu:true,
+       d:"Entschieden am 21.12.: Das Backend schätzt vor der Erzeugung aus dem Pool, was der zweite Markt zusätzlich spart. Unter 3 € pro Woche bleibt es bei einem Markt. Dazu ein Schalter im Profil 'Nur 1 Markt pro Woche', z.B. ohne Auto. Der Test misst, ob die 3 € passen."},
+      {k:"v5b_zeit",e:"⏱️",t:"Zwei Zeit-Regler: Arbeitszeit und Gesamtzeit",effort:"1 Abend",a:1,neu:true,
+       d:"Entschieden am 21.12.: Der bisherige Regler wird zur Arbeitszeit (15–90 Min, bestehende Profile behalten ihren Wert). Neu: Gesamtzeit bis fertig, 30 Min bis 3 Std, Standard 2 Std. So passen auch Spareribs (20 Min Arbeit, 90 Min Ofen). Schema bekommt Arbeitszeit und Gesamtzeit, Prompt, Prüfer, Profil und Rezeptkarte zeigen beide."},
+      {k:"v5b_limit",e:"🎟️",t:"Limit: 3 neue Erzeugungen pro Woche",effort:"½ Abend",a:0.5,neu:true,
+       d:"Entschieden am 21.12.: Der automatische Wochenplan zählt nicht. 3 neue Erzeugungen pro Code und Woche (statt 5 pro Tag). Speichern im Profil löst nur neu aus, wenn sich ein Rezept-Feld ändert (Ziel, Diät, Mag ich nicht, Zeit, Personen, PLZ, Märkte). Ist das Limit erreicht, wird das Profil trotzdem gespeichert und gilt ab der nächsten Woche, mit Hinweis in der App. Rund 0,02 $ mehr pro Tester und Woche."},
+    ]
+  },
+  {
     id:"v6",tab:"vor",label:"☁️ Etappe 6",sub:"Betrieb und Testvorbereitung",color:C.green,
     timeline:"Hosting, Hinweise, Tor B",
     desc:"Zum Schluss, wenn der Code steht. Danach eine Woche Eigentest als letztes Tor.",
@@ -401,7 +418,7 @@ const PHASES=[
       {k:"t_gekocht",e:"🍳",t:"Messen: Was wirklich gekocht wird",effort:"laufend",neu:true,
        d:"Gekochte und bewertete Rezepte aus recipe_interactions. Welche Gerichte kommen an, welche werden nur angesehen?"},
       {k:"t_fahrten",e:"🚗",t:"Messen: Märkte pro Einkauf",effort:"laufend",neu:true,
-       d:"Wie viele Märkte nutzen Tester pro Woche, und stört sie das? Entscheidet über die Marktgrenze (R7)."},
+       d:"Wie viele Märkte nutzen Tester pro Woche, und stört sie das? Prüft die Schwelle von 3 € für den zweiten Markt (R7)."},
       {k:"t_warten",e:"⏳",t:"Messen: Wartezeit und Abbrüche",effort:"laufend",neu:true,
        d:"Dauer je Erzeugung, Abbrüche, erneute Versuche. Entscheidet über die Vorab-Erzeugung (R6)."},
       {k:"t_zwischen",e:"💬",t:"Zwischenfragen nach Woche 2",effort:"30 min",neu:true,
@@ -420,7 +437,7 @@ const PHASES=[
       {k:"n_auswertung",e:"📊",t:"Messwerte und Feedback auswerten",effort:"1 Abend",neu:true,
        d:"Kasse, Gekochtes, Fahrten, Wartezeit, Prüfer-Treffer, Feedback. Bewertung von 1 bis 10 wiederholen."},
       {k:"n_entscheiden",e:"🗳️",t:"Offene Entscheidungen treffen",effort:"½ Abend",neu:true,
-       d:"Marktgrenze (R7), App-Programme im Profil, Vorrat im Profil, Küchengeräte im Profil, Vorab-Erzeugung ja oder nein."},
+       d:"Schwelle für den zweiten Markt (R7), App-Programme im Profil, Vorrat und Kühlschrank, Küchengeräte im Profil, Vorab-Erzeugung ja oder nein."},
       {k:"n_sortieren",e:"🗺️",t:"Roadmap neu sortieren",effort:"30 min",neu:true,
        d:"Phase 4 nach dem Feedback ordnen."},
     ]
@@ -442,8 +459,12 @@ const PHASES=[
        d:"Bon-Erkennung per Vision liefert echte Regalpreise. Passt zur Projektidee, lohnt sich ab mehr Nutzern."},
       {k:"n_appschalter",e:"📲",t:"App-Programme im Profil",effort:"1 Abend",neu:true,
        d:"Lidl Plus, PAYBACK und Co. ankreuzen, dann rechnet die App mit dem passenden Preis."},
-      {k:"n_vorrat",e:"🥫",t:"Vorrat im Profil",effort:"1 Abend",neu:true,
-       d:"Was zu Hause ist, kommt nicht auf die Liste und nicht in die Kassensumme."},
+      {k:"n_vorrat",e:"🥫",t:"Vorrat und Kühlschrank (Inventar)",effort:"2–3 Abende",neu:true,
+       d:"Idee vom 20.12. ('Kühlschrankplaner'): Kühlschrank und Abstellkammer tracken, etwa Senf, Kartoffeln, Knoblauch, Öl, auch Pudding und Co. Was da ist, wird zuerst verplant, kommt nicht auf die Liste und nicht in die Kassensumme. Ersetzt die feste Vorratsliste mit 18 Posten. Reste aus dem Plan (angebrochene Packungen) könnten automatisch dazukommen."},
+      {k:"n_vorratdeal",e:"🌾",t:"Vorrat günstig: 'Könntest mal wieder kaufen'",effort:"½–1 Abend",neu:true,
+       d:"Idee vom 20.12.: Haltbares wie Reis, Nudeln, Öl, Konserven und Gewürze auf Tiefstand als optionale Liste neben der Einkaufsliste. Preis-Stufen und Deal-Score gibt es schon. Mit dem Inventar weiß die App, was wirklich fehlt."},
+      {k:"n_favorit",e:"💛",t:"Lieblingsrezept im Plan",effort:"1–2 Abende",neu:true,
+       d:"Idee vom 20.12.: Rezepte mit 5 Sternen sind Favoriten. Ist eine Hauptzutat im Angebot, kommt der Favorit als festes Gericht in den Plan, erzeugt werden nur 7 neue, markiert als Lieblingsrezept. Cooldown mindestens 1 Woche, also nie zwei Wochen hintereinander (Vorschlag: 2 Wochen). Der Favorit steht fest im Prompt, damit geteilte Packungen mit den anderen 7 aufgehen. Neu bepreist mit den Angeboten der Woche."},
       {k:"n_geraete",e:"🔌",t:"Küchengeräte im Profil",effort:"½ Abend",neu:true,
        d:"Ohne Backofen oder mit Airfryer passen sich die Rezepte an."},
       {k:"n_plan",e:"🗓️",t:"Wochenplan schlauer",effort:"1 Abend",neu:true,
@@ -456,6 +477,8 @@ const PHASES=[
        d:"'Ich habe noch Hähnchen vom Dienstag — was koche ich heute?' Neuer Prompt-Modus mit User-Zutaten-Input, kombiniert eigene Vorräte mit aktuellen Deals. Neues UI-Element + separater Prompt-Zweig."},
       {k:"p4_snacks",e:"🍫",t:"Snacks und Top-Deals auf /Angebote/",effort:"½ Tag",neu:false,
        d:"Die Seite soll auch Snacks und wirklich starke Angebote jenseits von Rezeptzutaten zeigen."},
+      {k:"n_merkliste",e:"⭐",t:"Merkliste auf /Angebote/",effort:"½ Abend",neu:true,
+       d:"Idee vom 20.12.: Lieblingsartikel wie Nutella merken. Die Seite hebt sie hervor, wenn sie im Angebot und günstig sind. Nur für Janis, hat mit dem Test nichts zu tun."},
     ]
   },
   {
@@ -509,7 +532,7 @@ const PHASES=[
       {k:"p5_4",e:"👨‍👩‍👧",t:"Familien-Modus",effort:"1 Woche+",neu:false,
        d:"Mehrere Profile unter einem Account. '4 Personen, 2 mögen kein Fleisch'. Geteilte Einkaufsliste. Setzt echten Login voraus."},
       {k:"p4_2",e:"🔔",t:"Preisalarm (Favoriten-Rezepte + Zutaten)",effort:"2–3 Tage",neu:false,
-       d:"Zurückgestellt: cooles Feature, aber für den Test und die eigene Auswertung nicht nötig. 'Rezept X — Zutaten jetzt 20% günstiger als üblich' per Push/E-Mail. Braucht Vergleichslogik gegen die Preishistorie, PWA und Favoriten sind schon da."},
+       d:"Zurückgestellt: cooles Feature, aber für den Test und die eigene Auswertung nicht nötig. Der Teil 'Favorit kommt in den Plan' steht seit 21.12. in Phase 4 (Lieblingsrezept im Plan). Hier bleibt die Benachrichtigung: 'Rezept X — Zutaten jetzt 20% günstiger als üblich' per Push/E-Mail. Braucht Vergleichslogik gegen die Preishistorie, PWA und Favoriten sind schon da."},
     ]
   },
 ];
