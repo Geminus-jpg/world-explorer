@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 17.12.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 22.12.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -363,7 +363,7 @@ const PHASES=[
   {
     id:"v5b",tab:"vor",label:"🧺 Etappe 5b",sub:"Einkauf, Zeit und Limit",color:C.green,
     timeline:"Aus dem Gespräch vom 20.12.",
-    desc:"Fünf Punkte aus den Notizen vom 20.12., entschieden am 21.12.: Sie kommen vor das Hosting, damit Etappe 6 den fertigen Code ausrollt. Alles andere aus den Notizen steht in Phase 4.",
+    desc:"Fünf Punkte aus den Notizen vom 20.12., entschieden am 21.12.: Sie kommen vor das Hosting, damit Etappe 7 den fertigen Code ausrollt. Alles andere aus den Notizen steht in Phase 4.",
     items:[
       {k:"v5b_raeucher",fertig:true,e:"🐟",t:"Räucherfisch muss aufgehen",effort:"1 h",a:0.3,neu:true,
        d:"Fertig am 21.12. (Block 1). Gefunden: Die Fischerstolz Lachsforelle (642 g) ging ohne 'frisch' an Haiku, weil 'räucher' in HALTBAR stand. Für das Modell war sie haltbar, ein Rezept nahm 200 g, rund 440 g blieben übrig. Jetzt ist Räucherfisch (Kategorie oder 'räucher' plus Fischwort) Frischware und muss aufgehen. Ausnahmen: TK, Konserven (Dose, Glas, in Öl), Thunfisch und geräuchertes Fleisch wie Kasseler oder Lachsschinken. Ganzer Fisch ('ganz', 'ausgenommen', 'küchenfertig'): Pool rechnet 400 g pro Portion, der Prompt nennt 350–450 g mit Kopf und Gräten. Aufschnitt und Käse am Stück bleiben vorerst haltbar."},
@@ -383,27 +383,37 @@ const PHASES=[
   },
   {
     id:"v6",tab:"vor",label:"☁️ Etappe 6",sub:"Betrieb und Testvorbereitung",color:C.green,
-    timeline:"Hosting, Hinweise, Tor B",
-    desc:"Zum Schluss, wenn der Code steht. Danach eine Woche Eigentest als letztes Tor.",
+    timeline:"Messpunkte, Sicherheit, Hinweise, Tor B",
+    desc:"Alles, was ohne Hosting geht. Am Ende eine Woche Eigentest im WLAN, mit dem Backend auf dem PC. Danach Etappe 7.",
     items:[
-      {k:"pt_hosting",e:"☁️",t:"Backend 24/7 hosten (Railway)",effort:"2 h",a:0.7,neu:false,
-       d:"Start Command 'uvicorn main:app --host 0.0.0.0 --port $PORT' (die Procfile ist leer), Variablen SUPABASE_URL, SUPABASE_KEY und ANTHROPIC_API_KEY, neue Adresse in frontend/.env.production, Frontend neu deployen. Railway Hobby kostet 5 $ im Monat inklusive 5 $ Nutzung."},
       {k:"v6_messen",fertig:true,e:"📈",t:"Messpunkte für den Test",effort:"1 h",a:0.3,neu:true,
        d:"Fertig am 22.12.: generierungen speichert je Erzeugung Dauer, Aufrufe, Tokens, Kosten, Modell, Effort, Ergebnis mit Grund, Märkte und wie viele Gerichte der Prüfer repariert oder entfernt hat, auch bei Fehlern. Die App meldet je Gericht einmal pro Woche 'angesehen' und 'auf der Liste'. Auswertung: python messwerte.py."},
       {k:"v6_offline",fertig:true,e:"📡",t:"Rezepte und Liste ohne Empfang",effort:"½ Abend",a:0.5,neu:true,
        d:"Fertig am 22.12. Gefunden beim Test mit dem echten Build: Der Offline-Speicher der App hat nie etwas gespeichert, im Funkloch blieb sie leer. Im Service Worker fehlte die Adresse des Backends (vite.config.js). Jetzt öffnen sich Rezepte, Einkaufsliste, Favoriten und Notizen auch ohne Verbindung. Die App fragt erst nach dem fertigen Plan (nur_cache) und erzeugt nur, wenn es keinen gibt. Sonst hätte der Speicher nach 3 Sekunden den alten Plan gezeigt, während der neue noch entsteht."},
-      {k:"v6_sicherheit",e:"🔒",t:"Sicherheits-Check",effort:"30 min",a:0.2,neu:true,
-       d:"Stand 22.12.: Supabase-Advisors ohne Warnung. Öffentlicher Zugang darf nur noch lesen, private Tabellen gar nicht. Alle Endpunkte verlangen einen Tester-Code, vorher waren 6 offen (/angebote, /haendler ...). CORS nur noch wietrychowski.de, auf dem PC zusätzlich localhost und Heimnetz. Online keine Endpunktliste (/docs), Anfragen höchstens 1 MB, Profil nimmt nur bekannte Ernährungsformen. Repo ist privat, in der ganzen Git-Historie steht kein Schlüssel. Offen: unbenutzte Tester-Codes sperren (13 sind aktiv, nur Janis und Familie werden benutzt)."},
-      {k:"v6_datenschutz",e:"🛡️",t:"Kurzer Datenschutzhinweis",effort:"½ Abend",a:0.5,neu:true,
-       d:"Was gespeichert wird (Profil, Geräte-ID, Pläne, Bewertungen, Feedback) und welche Dienste beteiligt sind (Supabase, Anthropic, Railway, GitHub Pages). Keine Rechtsberatung. Für einen öffentlichen Start braucht es mehr."},
-      {k:"v6_anleitung",e:"❓",t:"Hilfe-Seite in der App",effort:"1 Abend",a:1,neu:true,
-       d:"Entschieden am 10.11.: eine Hilfe-Seite in der App statt nur einer PDF. Inhalt: Installation auf iPhone und Android, Code eingeben, Profil, Rezepte, Liste, Plan, Feedback-Knopf, was die Preis-Stufen bedeuten und woher die Preise kommen. Wichtig: Erst zum Home-Bildschirm hinzufügen, dann in der App anmelden. Browser und App speichern getrennt und zählen als zwei von drei Geräten. Aus derselben Seite entsteht die PDF zum Verschicken."},
+      {k:"v6_sicherheit",fertig:true,e:"🔒",t:"Sicherheits-Check",effort:"30 min",a:0.2,neu:true,
+       d:"Fertig am 22.12.: Supabase-Advisors ohne Warnung. Öffentlicher Zugang darf nur noch lesen, private Tabellen gar nicht. Alle Endpunkte verlangen einen Tester-Code, vorher waren 6 offen (/angebote, /haendler ...). CORS nur noch wietrychowski.de, auf dem PC zusätzlich localhost und Heimnetz. Online keine Endpunktliste (/docs), Anfragen höchstens 1 MB, Profil nimmt nur bekannte Ernährungsformen. Repo ist privat, in der ganzen Git-Historie steht kein Schlüssel. 11 unbenutzte Tester-Codes sind gesperrt, aktiv sind nur Janis und Familie. Vor dem Test: python tester_codes.py freigeben NAME."},
+      {k:"v6_datenschutz",fertig:true,e:"🛡️",t:"Kurzer Datenschutzhinweis",effort:"½ Abend",a:0.5,neu:true,
+       d:"Fertig am 22.12.: Eigene Seite unter 'Mehr' und beim Eingeben des Codes: was gespeichert wird, wer etwas davon bekommt (Supabase, Anthropic, GitHub), wie lange, welche Rechte. Die Schriften kamen bisher von Google, jetzt liegen sie in der App, damit geht keine IP-Adresse mehr dorthin. 'python tester_codes.py auskunft NAME' schreibt alle Daten einer Person in eine Datei, 'loeschen NAME' entfernt sie nach Rückfrage. 'Profil zurücksetzen' heißt jetzt 'Abmelden', weil es nur das Gerät leert. Keine Rechtsberatung, für einen öffentlichen Start braucht es mehr."},
+      {k:"v6_anleitung",fertig:true,e:"❓",t:"Hilfe-Seite in der App",effort:"1 Abend",a:1,neu:true,
+       d:"Fertig am 22.12.: Unter 'Mehr' → 'So funktioniert DealKoch', 6 Abschnitte zum Aufklappen: Einrichten auf iPhone und Android, Ablauf der Woche, Einkaufsliste mit allen Zeichen, Woher die Preise kommen, Profil und Limit, Hinweise zu Allergien und Garen. Entschieden am 10.11.: Seite in der App statt nur einer PDF. Die PDF zum Verschicken kommt in Etappe 7, wenn die Adresse feststeht."},
+      {k:"v6_preishistorie",fertig:true,e:"🧹",t:"Preisverlauf aufräumen",effort:"1 h",a:0.3,neu:true,
+       d:"Fertig am 22.12.: Von 74.357 Zeilen waren 38.503 Dubletten, dieselbe Aktion bis zu 7-mal. Dadurch hatten 94 von 2.390 aktuellen Angeboten eine falsche Preis-Stufe, 27 davon fälschlich 'Bestpreis'. Jetzt zählt jede Aktion einmal (historie.py, Index in der Datenbank). Die Dubletten liegen in intern.preishistorie_dubletten und lassen sich zurückholen. Endgültig löschen erst nach Rücksprache."},
+      {k:"v6_tor",gate:true,e:"🚦",t:"Tor B: Testreif",effort:"1 Woche",a:0,neu:true,
+       d:"Eine Woche selbst planen, einkaufen und kochen, Kassenbon mit der Liste vergleichen. Geht ohne Hosting: Backend und App laufen auf dem PC, das Handy ist im selben WLAN. Die Liste vor dem Einkaufen zu Hause öffnen und den Tab offen lassen, denn ohne HTTPS gibt es im WLAN keinen Offline-Speicher. Bewertung von 1 bis 10 wiederholen: jeder Bereich mindestens 8. Kein offener Punkt mit Gesundheits- oder Preisrisiko."},
+    ]
+  },
+
+  {
+    id:"v7",tab:"vor",label:"🚀 Etappe 7",sub:"Online gehen",color:C.green,
+    timeline:"Ganz zum Schluss, nach Tor B",
+    desc:"Erst wenn alles steht. Ab hier kostet es Geld (Railway). Danach kann der Freundestest starten, denn dafür muss die App von überall erreichbar sein.",
+    items:[
+      {k:"pt_hosting",e:"☁️",t:"Backend 24/7 hosten (Railway)",effort:"2 h",a:0.7,neu:false,
+       d:"Entschieden am 22.12.: kommt ganz zum Schluss, wenn alles steht, damit während der Arbeit keine Kosten entstehen. Start Command 'uvicorn main:app --host 0.0.0.0 --port $PORT' (die Procfile ist leer), Variablen SUPABASE_URL, SUPABASE_KEY und ANTHROPIC_API_KEY, neue Adresse in frontend/.env.production, Frontend neu deployen. Railway Hobby kostet 5 $ im Monat inklusive 5 $ Nutzung."},
       {k:"pt_mobile",e:"📱",t:"Mobile-Check auf echten Handys",effort:"1 h",a:0.3,neu:false,
        d:"Im Browser bei 320 px, 360 px und als iPhone 13 geprüft, auf Papas iPhone im WLAN ebenfalls gut. Offen: Installation über HTTPS mit Icon, Name 'DealKoch' und Vollbild, dazu ein Android. Dabei die App während der Erzeugung schließen und wieder öffnen."},
-      {k:"v6_preishistorie",e:"🧹",t:"Preisverlauf aufräumen",effort:"1 h",a:0.3,neu:true,
-       d:"Gefunden am 18.12.: preishistorie hat 72.000 Zeilen, 62.500 davon aus alten Läufen ohne Gültigkeitsdatum und Packungsgröße, rund 37.800 sind Dubletten (dasselbe Angebot bis zu 7-mal). Prüfen, ob Preisverlauf und Messpunkte dadurch verzerrt sind, dann die Dubletten löschen."},
-      {k:"v6_tor",gate:true,e:"🚦",t:"Tor B: Testreif",effort:"1 Woche",a:0,neu:true,
-       d:"Eine Woche selbst planen, einkaufen und kochen, Kassenbon mit der Liste vergleichen. Bewertung von 1 bis 10 wiederholen: jeder Bereich mindestens 8. Kein offener Punkt mit Gesundheits- oder Preisrisiko."},
+      {k:"v7_texte",e:"📄",t:"Hinweise ergänzen und PDF",effort:"30 min",a:0.2,neu:true,
+       d:"Den Server-Anbieter und seinen Standort im Datenschutzhinweis eintragen (frontend/src/Hilfe.jsx). Aus der Hilfe-Seite eine PDF zum Verschicken machen, mit der Adresse der App."},
     ]
   },
 
@@ -548,7 +558,7 @@ const TAB_INFO={
   vor:{label:"🧭 Vor dem Test",color:C.green,bg:"#22c55e0d",bd:"#22c55e28",
     text:`Die Tore entscheiden den Termin, nicht der Kalender. Vorschlag bei rund 4 Abenden pro Woche: Eigentest ab 04.01.2027, Teststart Montag, 11.01.2027. Aufwand für dich allein, 1 Abend ≈ 3 Stunden. Kürzel wie D6, A3 oder R2 verweisen auf das <a href="https://claude.ai/artifact/9aDaNtsGg4L8K6XE9sGfeE" target="_blank" rel="noopener">Dokument „Daten, Preise und Prompt optimieren“</a>.`},
   test:{label:"🧪 Während des Tests",color:C.orange,bg:"#f973160d",bd:"#f9731628",
-    text:"Vorschlag: 4 Wochen, Montag 11.01. bis Sonntag 07.02.2027, mit 3–5 Personen. Der Test startet erst, wenn Tor A und Tor B bestanden sind."},
+    text:"Vorschlag: 4 Wochen, Montag 11.01. bis Sonntag 07.02.2027, mit 3–5 Personen. Der Test startet erst, wenn Tor A und Tor B bestanden sind und die App online ist (Etappe 7)."},
   nach:{label:"📊 Nach dem Test",color:C.purple,bg:"#a855f70d",bd:"#a855f728",
     text:"Die Auswertung entscheidet die Reihenfolge. Vor einer öffentlichen Version müssen Datenquelle, Datenschutz und Kosten geklärt sein."},
 };
