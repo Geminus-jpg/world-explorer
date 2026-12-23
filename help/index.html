@@ -86,7 +86,7 @@
   <div class="hi">
     <div class="hl">🛒 Forkcast / DealKoch</div>
     <h1>Projekt-Roadmap</h1>
-    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 22.12.2026.</p>
+    <p>Aktueller Fokus: Qualität vor dem Freundestest. Stand: 23.12.2026.</p>
     <div class="op">
       <div class="op-top"><span>Bis zum Test</span><span id="vt">–</span></div>
       <div class="pb"><div class="pf vor" id="vf" style="width:0%"></div></div>
@@ -398,6 +398,8 @@ const PHASES=[
        d:"Fertig am 22.12.: Unter 'Mehr' → 'So funktioniert DealKoch', 6 Abschnitte zum Aufklappen: Einrichten auf iPhone und Android, Ablauf der Woche, Einkaufsliste mit allen Zeichen, Woher die Preise kommen, Profil und Limit, Hinweise zu Allergien und Garen. Entschieden am 10.11.: Seite in der App statt nur einer PDF. Die PDF zum Verschicken kommt in Etappe 7, wenn die Adresse feststeht."},
       {k:"v6_preishistorie",fertig:true,e:"🧹",t:"Preisverlauf aufräumen",effort:"1 h",a:0.3,neu:true,
        d:"Fertig am 22.12.: Von 74.357 Zeilen waren 38.503 Dubletten, dieselbe Aktion bis zu 7-mal. Dadurch hatten 94 von 2.390 aktuellen Angeboten eine falsche Preis-Stufe, 27 davon fälschlich 'Bestpreis'. Jetzt zählt jede Aktion einmal (historie.py, Index in der Datenbank). Die Dubletten liegen in intern.preishistorie_dubletten und lassen sich zurückholen. Endgültig löschen erst nach Rücksprache."},
+      {k:"v6_analyse",fertig:true,e:"🔍",t:"Sechs Fehler aus der Analyse",effort:"½ Abend",a:0.5,neu:true,
+       d:"Fertig am 23.12.: (1) Supabase liefert höchstens 1.000 Zeilen pro Anfrage, der Einkaufsliste fehlten 336 von 1.336 Angeboten. Jetzt blättert das Backend (seiten.py). (2) 'Mag ich nicht': 'Lauch' traf Knoblauch, 'Fisch' traf Frischkäse, 'Nüsse' kannte keine Mandeln. Tippfehler klärt der Prüfer jetzt am Begriff, Oberbegriffe und Ausnahmen stehen in pruefer.py. (3) Zwei Ziele ließen sich nicht speichern. Abnehmen und Zunehmen zusammen geht nicht mehr. (4) Der alte Plan bleibt, bis der neue fertig ist. Passt er nicht mehr zum Profil, steht das in der App. (5) Bleibt die App über Samstagnacht offen, beginnt am Sonntag eine leere neue Woche. (6) Was der Server nicht bekommen hat, sagt die App und holt es nach: Bewertungen, Notizen, Wochenplan."},
       {k:"v6_tor",gate:true,e:"🚦",t:"Tor B: Testreif",effort:"1 Woche",a:0,neu:true,
        d:"Eine Woche selbst planen, einkaufen und kochen, Kassenbon mit der Liste vergleichen. Geht ohne Hosting: Backend und App laufen auf dem PC, das Handy ist im selben WLAN. Die Liste vor dem Einkaufen zu Hause öffnen und den Tab offen lassen, denn ohne HTTPS gibt es im WLAN keinen Offline-Speicher. Bewertung von 1 bis 10 wiederholen: jeder Bereich mindestens 8. Kein offener Punkt mit Gesundheits- oder Preisrisiko."},
     ]
