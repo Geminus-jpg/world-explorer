@@ -461,7 +461,7 @@
       <div class="chip-row" id="k-gruppen"></div>
       <div class="chip-row">
         <label class="check" title="Streichpreis-Deals, die laut Verlauf ein ganz normaler Aktionspreis sind"><input type="checkbox" id="k-ohne-regel" checked> Dauer-Aktionspreise ausblenden</label>
-        <label class="check" title="Vergleich evtl. schief, z. B. andere Packungsgröße"><input type="checkbox" id="k-ohne-pruefen"> Unsichere ausblenden</label>
+        <label class="check" title="Vergleich evtl. schief, z. B. andere Packungsgröße"><input type="checkbox" id="k-ohne-pruefen" checked> Unsichere ausblenden</label>
         <label class="check" title="Regionale Angebote anderer PLZ ausblenden"><input type="checkbox" id="k-plz" checked> nur meine PLZ</label>
       </div>
     </div>
@@ -486,6 +486,7 @@
   // RLS erlaubt damit nur LESEN von angebote/preishistorie/top_deals
   // (+ Views angebote_mit_historie / angebote_seite, RPC angebote_statistik).
   // SQL dazu: sql/2026-11_top_deals_tracker.sql + 2026-11_angebote_statistik.sql
+  //           + 2026-12_angebote_seite_packungen.sql
   const SUPABASE_URL = "https://gycshdraqunwllkaoqfs.supabase.co";
   const SUPABASE_KEY = "sb_publishable_0U4zDLDqyOkkckye2P0Xvg_bI7jI6dx";
 
@@ -683,6 +684,14 @@
     dauerpreis:               ["",      "🔁 Dauerpreis",               "Seit Wochen derselbe Preis, kein echtes Angebot"],
     ueblich:                  ["",      "😐 Üblich",                   "Üblicher Preis für diese Zutat"],
   };
+  // Was aus dem Preisverlauf kommt, zählt aus angebote_seite: Nur dort wird mit
+  // ähnlich großen Packungen verglichen. Reihenfolge wie preis_hinweis in der App.
+  function seitenHinweis(d, appHinweis) {
+    if (d.ist_daueraktion) return "dauerpreis";
+    if (d.preis_stufe === "bestpreis") return "bestpreis";
+    if (d.ist_schlechter_zeitpunkt || d.preis_stufe === "teuer") return "letzte_aktion_guenstiger";
+    return appHinweis === "guenstig" || appHinweis === "ueblich" ? appHinweis : undefined;
+  }
   function stufenPill(d) {
     const h = HINWEIS_PILL[d.preis_hinweis];
     if (h) return `<span class="pill ${h[0]}" title="${h[2]}">${h[1]}</span>`;
@@ -734,7 +743,9 @@
 
   // Ein Punkt pro FRÜHERER Woche + aktueller Preis als letzter Punkt.
   // Wie in der View: hat das Angebot einen Grundpreis, wird der historische
-  // Grundpreis auf die aktuelle Packung umgerechnet (Dose vs. Kasten).
+  // Grundpreis auf die aktuelle Packung umgerechnet. Es zählen nur Packungen
+  // ähnlicher Größe (pack_von bis pack_bis), sonst macht der Literpreis einer
+  // Dose den Kasten scheinbar zum Schnäppchen.
   function wochenPreise(history, d) {
     const gp     = parseFloat(d.grundpreis_wert || 0);
     const gpEinh = d.grundpreis_einheit_wert;
@@ -744,9 +755,18 @@
     // Woche des Angebots, nicht heute. Zeilen derselben Aktion (gleiche
     // offer_id) zählen nie als früherer Preis, wie in der View.
     const aktWoche = d.gueltig_ab ? wochenStart(d.gueltig_ab + "T12:00:00Z") : wochenStart(new Date().toISOString());
+    const faktor = gpEinh === "Stk" ? 1 : 1000;
+    const passt = h => {
+      if (d.pack_von == null) return true;   // lose Ware oder ohne Grundpreis
+      if (!(h.grundpreis > 0) || h.grundpreis_einheit !== gpEinh) return false;
+      const inhalt = h.preis / h.grundpreis * faktor;
+      if (inhalt < +d.pack_von || inhalt > +d.pack_bis) return false;
+      return h.stueckzahl == null || d.stueckzahl == null || (h.stueckzahl === 1) === (d.stueckzahl === 1);
+    };
     const proWoche = {};
     for (const h of history) {
       if (d.offer_id && h.offer_id === d.offer_id) continue;
+      if (!passt(h)) continue;
       const w = h.woche || wochenStart(h.erfasst_am);
       if (w >= aktWoche) continue;
       let wert;
@@ -779,14 +799,14 @@
       const basis = (deal.name || "").split(" - ")[0];
       const seit  = isoLokal(new Date(Date.now() - 182 * 86400000));
       const history = await sb(
-        `preishistorie?select=preis,grundpreis,grundpreis_einheit,erfasst_am,woche,offer_id` +
+        `preishistorie?select=preis,grundpreis,grundpreis_einheit,stueckzahl,erfasst_am,woche,offer_id` +
         `&haendler=eq.${encodeURIComponent(deal.haendler)}` +
         `&name=eq.${encodeURIComponent(basis)}` +
         `&erfasst_am=gte.${seit}&order=erfasst_am.asc&limit=1000`
       );
       const prices = wochenPreise(history, deal);
-      if (prices.length < 3) {
-        div.innerHTML = '<div style="color:#4a7fa5;font-size:12px">📊 Noch nicht genug Verlaufsdaten (ab 2 früheren Aktionswochen verfügbar)</div>';
+      if (prices.length < 3 || !deal.vergleichsbasis) {
+        div.innerHTML = '<div style="color:#4a7fa5;font-size:12px">📊 Noch nicht genug Verlaufsdaten (ab 2 früheren Aktionswochen mit ähnlicher Packungsgröße)</div>';
         return;
       }
       div.innerHTML = `<div style="font-size:12px;color:#7ca8cc;font-weight:600;margin-bottom:8px">📊 Preisverlauf (${prices.length - 1} frühere Wochen + jetzt)</div>${drawSparkline(prices)}`;
@@ -952,7 +972,7 @@
           .catch(e => { console.warn("Preis-Stufen nicht geladen:", e); return []; }),
       ]);
       const hinweisVon = Object.fromEntries(hinweisRows.map(r => [r.id, r.preis_hinweis]));
-      for (const d of raw) if (hinweisVon[d.id]) d.preis_hinweis = hinweisVon[d.id];
+      for (const d of raw) d.preis_hinweis = seitenHinweis(d, hinweisVon[d.id]);
       const haendler = haendlerRows.map(r => r.haendler).filter(Boolean).sort((a, b) => a.localeCompare(b, "de"));
 
       // ALDI Nord gilt überall und zeigt daher nicht, dass die PLZ Daten hat
@@ -969,7 +989,7 @@
           if (!d.rabatt_prozent && norm > preis && preis > 0) d.rabatt_prozent = ((1 - preis / norm) * 100).toFixed(1);
           return d;
         })
-        .filter(istIrgendeinDeal);
+        .filter(d => istIrgendeinDeal(d) && d.gruppe !== "Non-Food");
 
       const proStore = {}, proGruppe = {};
       for (const d of allDeals) {
@@ -1003,7 +1023,7 @@
   // ═══════════════════════════════════════════════════════════════════
   let topDeals = null;
   let knallerLaden = null;
-  const kFilter = { zeit: "alle", schwelle: 50, sort: "neu", gruppe: "", ohneRegel: true, ohnePruefen: false, nurPlz: true };
+  const kFilter = { zeit: "alle", schwelle: 50, sort: "neu", gruppe: "", ohneRegel: true, ohnePruefen: true, nurPlz: true };
 
   // Einmal laden (auch für den Zähler im Tab), Fehler erlauben neuen Versuch
   function ladeKnaller() {
@@ -1021,7 +1041,7 @@
 
   // Zähler im Tab: aktuell gültige Knaller ≥ 50 % für meine PLZ
   function knallerZaehler() {
-    const n = topDeals.filter(d => istAktiv(d) && passtPlz(d) && !d.ist_regelmaessig && +d.deal_prozent >= 50).length;
+    const n = topDeals.filter(d => istAktiv(d) && passtPlz(d) && !d.ist_regelmaessig && !d.pruefen && +d.deal_prozent >= 50).length;
     const el = document.getElementById("tab-knaller-n");
     el.textContent = n; el.hidden = !n;
   }
